@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At a = 2 there are six vertices. At a = 27 there are fifty-six. The sum type keeps both centres and all leaves distinct throughout the domain.",
+      "clause": "balanced-double-star",
+      "conclusion": "The graph is the balanced double star with precisely the centre edge and the two sets of pendant edges, on 2a+2 vertices.",
+      "definitions": "Bool supplies the two centres. The left and right copies of Fin a are disjoint and have a vertices each. The adjacency branches join the two distinct centres, attach each family to its own centre in both orientations, and exclude all leaf-to-leaf edges.",
+      "dependencies": "The construction uses Bool, Fin, disjoint sums, and SimpleGraph from Mathlib. The source definition is in the introduction at S1.p4.1.",
+      "hypotheses": "The source defines the double star for positive leaf counts. The registered guard strengthens this to the stated finite domain, where a is at least 2.",
+      "nonvacuity": "Both centres exist for every a, and both leaf families are populated at every requested a.",
+      "quantifiers": "The same natural leaf count a indexes both families of leaves. Adjacency is defined for every pair of vertices.",
+      "scope_and_credit": "The graph is the equal-leaf specialization of the double star defined by Khamseh and Safareh. The registered variable ranges over balanced instances only.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty labelling covers edgeless hosts. Constant labellings on hosts with edges are among the allowed assignments.",
+      "clause": "three-edge-colouring",
+      "conclusion": "The universal quantifier covers exactly the paper’s colourings of the complete host, including assignments that leave colours unused.",
+      "definitions": "TopEdgeLabeling uses the edges of the complete simple graph on Fin n, which has exactly n vertices. Fin 3 supplies the palette up to relabelling.",
+      "dependencies": "This clause uses Mathlib’s TopEdgeLabeling and the finite types. The paper fixes total edge colourings and permits unused colours at S1.p1.1.",
+      "hypotheses": "A colouring is a total edge labelling. There is no surjectivity, balance, or proper-colouring requirement.",
+      "nonvacuity": "The colour type is inhabited, so a constant choice gives a labelling at every host order.",
+      "quantifiers": "At each natural host order n the forcing predicate quantifies over every edge labelling χ with the three-element palette.",
+      "scope_and_credit": "This specializes the paper’s general palette to the three colours of Problem 9.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A monochromatic tree copy qualifies, as does one using two colours. A copy using all three fails this test. An injective placement is impossible below the tree order.",
+      "clause": "colour-avoiding-copy",
+      "conclusion": "Every tree edge avoids the same colour. Containment imposes conditions only on the mapped tree edges, leaving all other host edges unconstrained.",
+      "definitions": "The embedding f gives distinct host vertices for all centres and leaves. The mapped tree is a subgraph of the complement of the graph of edges labelled c.",
+      "dependencies": "The clause uses the balanced-double-star graph, the finite host and palette, and Mathlib’s graph map, labelGraph, complement, and subgraph order. The source colour-avoidance definition is at S1.p1.1.",
+      "hypotheses": "The host is completely edge-coloured. Membership in the complement means a tree edge has a label different from c.",
+      "nonvacuity": "For any requested a, a constant colouring at the tree order admits a spanning tree copy and leaves two possible witnesses for the omitted colour.",
+      "quantifiers": "For each input colouring χ, the omitted colour c and the injective vertex placement f are existential witnesses and may depend on χ.",
+      "scope_and_credit": "The clause implements the paper’s colour-avoiding ordinary subgraph copy.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Hosts below 2a+2 have too few vertices for the embedding. Their colouring types are inhabited, so those orders fail the forcing predicate.",
+      "clause": "ramsey-number",
+      "conclusion": "The definition computes the least forcing host order in the sense of the paper. Restricting any larger complete host to that order preserves the guarantee.",
+      "definitions": "The set inside sInf is the set of forcing host orders. The infimum of this nonempty subset of the naturals is its least member.",
+      "dependencies": "The formal expression uses Mathlib’s sInf on naturals and the copy predicate. Ramsey existence is a mathematical justification for the interpretation, while the admitted proposition has no finiteness premise. The source definition is Definition 1.1 at S1.Thmtheorem1.",
+      "hypotheses": "The target uses arbitrary three-colour edge labellings and the colour-avoiding copy predicate. Finite multicolour clique Ramsey gives a large enough host with a monochromatic clique of the tree order.",
+      "nonvacuity": "A monochromatic clique of the required size contains a copy of the double star that omits a colour. This witnesses a forcing order and rules out the empty-set case of sInf.",
+      "quantifiers": "The infimum ranges over natural host orders n. Each qualifying order forces a colour-avoiding copy in every colouring, with witnesses chosen for each colouring.",
+      "scope_and_credit": "This is the paper’s least forcing order specialized to balanced double stars under the three-colour palette with one colour omitted.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoints 2, 9, 11 and 27 are included, as are 14 and 16 on either side of the hole. The counts 0, 1, 10, 15 and all counts from 28 onward are outside the guard.",
+      "clause": "requested-domain",
+      "conclusion": "The guarded theorem covers the eight values in the first interval and the sixteen remaining values in the second, for twenty-four requested cases.",
+      "definitions": "The guard joins the inclusive interval from 2 through 9 to the inclusive interval from 11 through 27 with 15 removed.",
+      "dependencies": "Only the ordinary natural order, equality, and propositional connectives are used in the guard.",
+      "hypotheses": "The disjunction is the sole hypothesis on a. Each inequality or exclusion implements a condition in the source list.",
+      "nonvacuity": "Both branches are populated, for example at their lower endpoints 2 and 11. Every requested a has an inhabiting natural value with a true guard.",
+      "quantifiers": "The target asserts the answer for every a satisfying the guard. All integers in the source domain are positive and have a unique natural-number representative.",
+      "scope_and_credit": "The domain matches the second sentence of Problem 9.1. The paper handles the excluded balanced case at 1 via Theorem 3.1 and the strict cases at 10, 15 and from 28 onward via Theorem 1.3 and its supporting theorems.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first requested value 2 and the last positive value 5 satisfy the finite-set test. The first negative value 6 and the final requested value 27 fail the test. The guard leaves 10 and 15 outside this classification.",
+      "clause": "equality-classification",
+      "conclusion": "Equality is asserted at 2, 3, 4, 5. Non-equality is asserted at 6, 7, 8, 9, 11, 12, 13, 14, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27. The tree-order lower bound implies strict excess in all twenty negative cases.",
+      "definitions": "The left side is equality of the least forcing order with the vertex count of the balanced tree. The right side tests membership in the stated four-element finite set of naturals.",
+      "dependencies": "The clause uses the frozen Ramsey definition, natural arithmetic and Finset membership. The prior review records the pinned Trureturing minimum and blow-up results at 25e5f6258a4ce0d198de3f95d91fef6637777101, including Problem91.lean and BlowupLowerBound.lean. Those results are credit for the candidate solution, while the target file imports Mathlib.",
+      "hypotheses": "The domain guard is the only conditional premise. The graph, copy predicate and Ramsey number are defined in the frozen file.",
+      "nonvacuity": "All four positive membership values and all twenty negative membership values lie inside the guard. The right side therefore takes both truth values on the requested domain.",
+      "quantifiers": "One guarded universal biconditional supplies one answer for each requested a. Membership implies equality, and equality implies membership.",
+      "scope_and_credit": "The question and prior strict-case bounds come from Khamseh and Safareh. The explicit answer list comes from the frozen manuscript and target. The separate least strict leaf count in the first sentence of Problem 9.1 is outside the registered question, even though the previously reviewed minimum result informs the answer list.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "475f8808b3e4c0bc7cd3cef567274f10586c023d0af1c455363fdc82c5fb072a",
+  "repository": "lean4human/L4H-20261215-131210-EF80-BalancedDoubleStarRamseyEqualityCases",
+  "reviewer_operation": "site-review-vlyqj9hwKSfAYvzzhn7gTN9ziE6NbOkB9ov9VB5avXw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Khamseh and Safareh give the full finite domain in the second sentence of Problem 9.1 and the meanings of the graph and Ramsey number in the introduction. Their wording poses a decision problem. The manuscript resolves it as an explicit biconditional and the identical frozen target answers the same question at each of the twenty-four requested counts. The admitted claim covers every requested case and uses the paper’s definitions of colouring, ordinary copy and least forcing order. The separate minimum question, suggestions for constructions and known cases are accounted for as scope or credit. README.md’s citation title is a plain-language rendering of the fixed paper title, with authors, version, date and locator preserved.",
+  "source_digest": "8a82f02b25bc72b7e0568dcde4cf999285b9ad488dd9418123ba675181439bb4",
+  "target_id": "proposition"
+}
