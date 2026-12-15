@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-131210-EF80-BalancedDoubleStarRamseyEqualityCases",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "950154539f35192c6cfe4eb6597f9543afdb86e90e74bcd4015de0f8cb0aeab8",
+      "source": {
+        "revision": "73faf2bff65105f8f0e229cdb8147026f6ecf1e4",
+        "path": "README.md",
+        "sha256": "8a82f02b25bc72b7e0568dcde4cf999285b9ad488dd9418123ba675181439bb4",
+        "authors": [
+          "Amir Khamseh",
+          "Mohammad Hassan Safareh"
+        ],
+        "locator": "Printed p. 7, §9, Problem 9.1, second sentence",
+        "prior_credit": "Khamseh and Safareh posed the classification and proved strict excess at ten and fifteen leaves and at every count of at least twenty-eight. The pinned Trureturing minimum theorem excludes avoiding colourings below six leaves per side. Its blow-up theorem produces an avoiding colouring at every count of at least six. Together these results settle all twenty-four requested cases.\n原论文提出这一分类，并证明每侧十叶、十五叶及至少二十八叶时有严格超额。Trureturing 固定版本的最小值定理排除了每侧少于六叶时的反例染色，放大定理给出了每侧至少六叶时的反例染色。两者判定原题所问的全部二十四个情形。"
+      },
+      "reading": {
+        "en": {
+          "statement": "For every integer $a$ in $S=\\{2,\\ldots,9\\}\\cup\\bigl(\\{11,\\ldots,27\\}\\setminus\\{15\\}\\bigr)$, prove that $R^3_2(D(a,a))=2a+2$ if and only if $a\\in\\{2,3,4,5\\}$.",
+          "title": "Ramsey equality cases for balanced double stars in three colours",
+          "value": "This classifies exactly when the order of the balanced double star already suffices to force a colour-omitting copy in every three-edge-colouring on the requested ranges."
+        },
+        "zh": {
+          "statement": "证明对 $S=\\{2,\\ldots,9\\}\\cup\\bigl(\\{11,\\ldots,27\\}\\setminus\\{15\\}\\bigr)$ 中的每个整数 $a$，$R^3_2(D(a,a))=2a+2$ 当且仅当 $a\\in\\{2,3,4,5\\}$。",
+          "title": "三色避色拉姆齐数等于平衡双星顶点数的情形",
+          "value": "本题刻画原文所问范围内，何时同阶完全图的每种三边染色都保证存在一个遗漏某种颜色的平衡双星副本。"
+        }
+      }
+    }
+  }
 }
